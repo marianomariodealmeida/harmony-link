@@ -1,0 +1,20 @@
+﻿import { chromium } from 'playwright-core';
+const browser=await chromium.connectOverCDP('http://127.0.0.1:9333');
+const context=browser.contexts()[0];
+let page=context.pages().find(p=>p.url()==='https://github.com/new') ?? await context.newPage();
+if(page.url()!=='https://github.com/new') await page.goto('https://github.com/new',{waitUntil:'networkidle',timeout:60000});
+await page.waitForTimeout(1000);
+await page.locator('#repository-name-input').fill('harmony-link');
+const desc=page.locator('input[name="Description"]');
+if(await desc.count()) await desc.first().fill('Harmony Link — música que conecta propósito. Plataforma de agendamento de músicos para igrejas.');
+// ensure public visibility (default Public)
+const publicBtn=page.getByRole('button',{name:'Public', exact:true});
+if(await publicBtn.count()) await publicBtn.first().click();
+await page.waitForTimeout(300);
+await page.getByRole('button',{name:/Create repository/i}).click();
+await page.waitForTimeout(4500);
+console.log('FINAL URL', page.url());
+console.log('TITLE', await page.title());
+console.log('BODY', (await page.locator('body').innerText()).slice(0,900));
+await page.screenshot({path:'C:/Users/Mario/Documents/deepseek-harness/default-workspace/.secrets/repo-created.png'});
+await browser.close();

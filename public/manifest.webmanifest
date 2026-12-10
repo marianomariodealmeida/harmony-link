@@ -1,0 +1,28 @@
+{
+  "name": "Harmony Link — Música que conecta propósito",
+  "short_name": "Harmony Link",
+  "description": "Conecta músicos disponíveis a igrejas que precisam de arte para servir.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./#/",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#fbfaf7",
+  "theme_color": "#1e3a5f",
+  "categories": ["music", "lifestyle", "productivity"],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
