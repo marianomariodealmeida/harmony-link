@@ -32,6 +32,7 @@ import {
   createSeedDatabase,
 } from '../data/seed';
 import { CITY_COORDS, haversineKm } from '../data/geo';
+import { supabase, authRedirectUrl } from '../lib/supabase';
 import {
   canCancel,
   formatBRL,
@@ -295,6 +296,97 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const login = useCallback(
     async (email: string, password: string) => {
       const normalizedEmail = email.trim().toLowerCase();
+      // Conta real no Supabase (Harmony Conecta) tem prioridade; contas de
+      // demonstração locais continuam funcionando como fallback.
+      if (supabase) {
+        const { data, error } = await supabase.auth.signInWithPassword({
+          email: normalizedEmail,
+          password,
+        });
+        if (!error && data.user) {
+          const meta = data.user.user_metadata ?? {};
+          const isAdmin = data.user.app_metadata?.role === 'admin';
+          const metaRoles = (Array.isArray(meta.roles) ? meta.roles : []).filter(
+            (role: unknown): role is 'musician' | 'church' =>
+              role === 'musician' || role === 'church',
+          );
+          const roles: Role[] = isAdmin
+            ? ['admin', ...metaRoles]
+            : metaRoles.length
+              ? metaRoles
+              : ['church'];
+          const existing = db.accounts.find(
+            (item) => item.user.email.toLowerCase() === normalizedEmail,
+          );
+          if (existing) {
+            const updatedUser = { ...existing.user, roles };
+            setDb((current) => ({
+              ...current,
+              accounts: current.accounts.map((item) =>
+                item.user.id === existing.user.id ? { ...item, user: updatedUser } : item,
+              ),
+            }));
+            setCurrentUserId(existing.user.id);
+            setCurrentRole(roles.length === 1 ? roles[0] : null);
+            return updatedUser;
+          }
+          const name =
+            typeof meta.full_name === 'string' && meta.full_name.trim()
+              ? meta.full_name.trim()
+              : normalizedEmail.split('@')[0];
+          const state = typeof meta.state === 'string' && meta.state ? meta.state : 'SP';
+          const city = typeof meta.city === 'string' && meta.city ? meta.city : 'São Paulo';
+          const newUser: User = {
+            id: data.user.id,
+            email: normalizedEmail,
+            name,
+            roles,
+            state,
+            city,
+            plan: 'free',
+            lgpdConsentAt: new Date().toISOString(),
+            marketingOptIn: Boolean(meta.marketing_opt_in),
+            createdAt: data.user.created_at ?? new Date().toISOString(),
+          };
+          const coords = CITY_COORDS[city] ?? CITY_COORDS['São Paulo'];
+          setDb((current) => ({
+            ...current,
+            accounts: [...current.accounts, { user: newUser, password: '' }],
+            musicians: roles.includes('musician')
+              ? [
+                  ...current.musicians,
+                  {
+                    id: uid('m-'), userId: newUser.id,
+                    slug: `${slugify(name)}-${uid()}`, name, photoUrl: '',
+                    instruments: [], styles: [], bio: '', experienceYears: 0,
+                    city, state, lat: coords[0], lng: coords[1],
+                    availabilityTag: 'volunteer' as const, feeMin: 0, rating: 0,
+                    reviewCount: 0, views: 0, responseRate: 100, verified: false,
+                    videoUrls: [], memberSince: isoDate(new Date()),
+                  },
+                ]
+              : current.musicians,
+            churches: roles.includes('church')
+              ? [
+                  ...current.churches,
+                  {
+                    id: uid('c-'), userId: newUser.id, name,
+                    denomination: 'Não denominacional', unit: '', address: '',
+                    neighborhood: '', state, city, lat: coords[0], lng: coords[1],
+                    photoUrl: '', serviceTimes: [], description: '', rating: 0,
+                    reviewCount: 0, verified: false, memberSince: isoDate(new Date()),
+                  },
+                ]
+              : current.churches,
+          }));
+          setCurrentUserId(newUser.id);
+          setCurrentRole(roles.length === 1 ? roles[0] : null);
+          return newUser;
+        }
+        if (error && /email not confirmed/i.test(error.message)) {
+          throw new Error('Confirme seu e-mail pelo link que enviamos e tente entrar de novo.');
+        }
+      }
       const account = db.accounts.find(
         (item) => item.user.email.toLowerCase() === normalizedEmail,
       );
@@ -329,6 +421,38 @@ export function AppProvider({ children }: { children: ReactNode }) {
       }
       if (!input.lgpdConsent) {
         throw new Error('É necessário aceitar a Política de Privacidade para criar a conta.');
+      }
+      // Cria a conta real no Supabase do Harmony Conecta (o trigger do banco
+      // monta o perfil a partir destes metadados). A cópia local abaixo mantém
+      // a experiência atual do app enquanto o restante é ligado ao banco.
+      if (supabase) {
+        const { data, error } = await supabase.auth.signUp({
+          email: normalizedEmail,
+          password: input.password,
+          options: {
+            emailRedirectTo: authRedirectUrl(),
+            data: {
+              full_name: input.name.trim(),
+              roles: input.roles,
+              state: input.state,
+              city: input.city,
+              lgpd_consent: input.lgpdConsent,
+              marketing_opt_in: input.marketingOptIn,
+              consent_version: '2026-12-10',
+            },
+          },
+        });
+        if (error) {
+          if (/already registered|already exists/i.test(error.message)) {
+            throw new Error('Já existe uma conta com este e-mail. Tente entrar.');
+          }
+          throw new Error(`Não foi possível criar a conta: ${error.message}`);
+        }
+        // Com confirmação por e-mail ativa, o Supabase devolve um usuário sem
+        // identidades quando o e-mail já existe (proteção contra enumeração).
+        if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+          throw new Error('Já existe uma conta com este e-mail. Tente entrar.');
+        }
       }
       const newUser: User = {
         id: uid('u-'),
@@ -407,6 +531,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   );
 
   const logout = useCallback(() => {
+    void supabase?.auth.signOut();
     setCurrentUserId(null);
     setCurrentRole(null);
   }, []);
