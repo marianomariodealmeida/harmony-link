@@ -105,7 +105,7 @@ export default function AdminFinance() {
           </div>
           <div className="finance-total">
             <strong>{formatBRL(fees)}</strong>
-            <span>receita acumulada na demonstração</span>
+            <span>receita acumulada</span>
           </div>
           <div className="chart chart--finance">
             <div className="chart__grid">
@@ -144,7 +144,7 @@ export default function AdminFinance() {
           </div>
           <div className="revenue-note">
             <ShieldCheck size={14} />
-            <span>Receitas de demonstração. Em produção, os valores refletem os webhooks do gateway de pagamento.</span>
+            <span>Valores dos pagamentos registrados na plataforma.</span>
           </div>
         </section>
       </div>

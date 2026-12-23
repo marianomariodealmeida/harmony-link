@@ -39,7 +39,7 @@ const copy = {
     faqs: [
       ['Posso cancelar quando quiser?', 'Sim. A assinatura é mensal ou anual, sem fidelidade. Ao cancelar, você mantém o Premium até o fim do período já pago.'],
       ['O Premium garante mais convites?', 'Ele aumenta sua visibilidade e a qualidade do seu portfólio, mas as conexões continuam sendo construídas com avaliações e disponibilidade real.'],
-      ['Como funcionam os vídeos em alta?', 'No plano Premium, você pode adicionar vídeos nativos ao portfólio. Em produção, os arquivos ficam no Supabase Storage com políticas de acesso seguro.'],
+      ['Como funcionam os vídeos em alta?', 'No plano Premium, você pode adicionar vídeos nativos ao portfólio. Os arquivos ficam no armazenamento seguro da plataforma, com políticas de acesso.'],
     ],
   },
   church: {
@@ -64,31 +64,22 @@ const copy = {
 };
 
 export function PlanPage({ role }: { role: 'musician' | 'church' }) {
-  const { user, activatePremium, cancelPremium, redeemVoucher, addToast } = useApp();
+  const { user, cancelPremium, redeemVoucher } = useApp();
   const detail = copy[role];
   const [cycle, setCycle] = useState<'monthly' | 'annual'>('monthly');
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [voucher, setVoucher] = useState('');
   const [voucherError, setVoucherError] = useState('');
   const [cancelOpen, setCancelOpen] = useState(false);
-  const [processing, setProcessing] = useState(false);
 
   if (!user) return null;
   const premium = isPremiumActive(user);
 
-  const checkout = () => {
-    setProcessing(true);
-    window.setTimeout(() => {
-      activatePremium(cycle === 'monthly' ? 1 : 12);
-      setProcessing(false);
-      setCheckoutOpen(false);
-    }, 500);
-  };
 
-  const redeem = () => {
+  const redeem = async () => {
     setVoucherError('');
     try {
-      redeemVoucher(voucher);
+      await redeemVoucher(voucher);
       setVoucher('');
     } catch (caught) {
       setVoucherError(caught instanceof Error ? caught.message : 'Voucher inválido.');
@@ -155,8 +146,8 @@ export function PlanPage({ role }: { role: 'musician' | 'church' }) {
               <span style={{ width: '84%' }} />
             </div>
             <div className="plan-art-card__stats">
-              <div><strong>3x</strong><span>mais visibilidade</span></div>
-              <div><strong>+42%</strong><span>mais convites</span></div>
+              <div><strong>Topo</strong><span>das buscas</span></div>
+              <div><strong>Selo</strong><span>Premium no perfil</span></div>
             </div>
             <div className="plan-art-card__footer">
               <Star size={13} fill="currentColor" />
@@ -204,7 +195,7 @@ export function PlanPage({ role }: { role: 'musician' | 'church' }) {
                 <span>Válido até</span><strong>{user.premiumUntil ? formatDateBR(user.premiumUntil.slice(0, 10)) : '—'}</strong>
               </div>
               <div className="plan-active-box__row">
-                <span>Renovação</span><strong>Manual na demonstração</strong>
+                <span>Renovação</span><strong>Sem renovação automática</strong>
               </div>
               <p><Check size={13} /> Todos os recursos Premium estão liberados na sua conta.</p>
               <div className="plan-active-box__actions">
@@ -235,7 +226,7 @@ export function PlanPage({ role }: { role: 'musician' | 'church' }) {
                 Ativar meu Premium <ArrowRight size={16} />
               </Button>
               <p className="plan-checkout-card__note">
-                <Lock size={11} /> Ambiente de demonstração: a ativação é simulada e não gera cobrança.
+                <Lock size={11} /> A assinatura paga ainda não está disponível; por enquanto o Premium é liberado por voucher.
               </p>
             </>
           )}
@@ -261,11 +252,6 @@ export function PlanPage({ role }: { role: 'musician' | 'church' }) {
               Resgatar cortesia
             </Button>
             {voucherError && <p className="form-alert">{voucherError}</p>}
-            <details className="demo-code">
-              <summary>Ver código de demonstração</summary>
-              <code>HARMONY3</code>
-              <span>Válido para músicos e igrejas neste ambiente.</span>
-            </details>
           </section>
 
           <section className="plan-faq">
@@ -298,8 +284,8 @@ export function PlanPage({ role }: { role: 'musician' | 'church' }) {
         footer={
           <>
             <Button variant="ghost" onClick={() => setCheckoutOpen(false)}>Cancelar</Button>
-            <Button variant="gold" onClick={checkout} disabled={processing}>
-              {processing ? 'Processando...' : `Ativar por ${formatBRL(cycle === 'monthly' ? detail.price : detail.priceAnnual)}`}
+            <Button variant="gold" disabled>
+              Pagamento em breve
             </Button>
           </>
         }
@@ -313,12 +299,12 @@ export function PlanPage({ role }: { role: 'musician' | 'church' }) {
         <div className="payment-methods">
           <div className="payment-method is-active">
             <span className="payment-method__icon"><CreditCard size={16} /></span>
-            <div><strong>Cartão de crédito</strong><span>Ambiente de demonstração</span></div>
+            <div><strong>Cartão de crédito</strong><span>Em breve</span></div>
             <span className="payment-method__radio" />
           </div>
         </div>
         <p className="modal-policy">
-          <Lock size={12} /> Em produção, você será direcionado ao checkout seguro do gateway. Nenhum dado de cartão é armazenado no Harmony Conecta.
+          <Lock size={12} /> O pagamento online ainda não está disponível. Se você recebeu um voucher, resgate o código nesta página para liberar o Premium.
         </p>
       </Modal>
 
@@ -347,8 +333,8 @@ export function PlanPage({ role }: { role: 'musician' | 'church' }) {
           <div>
             <strong>Você voltará ao plano Gratuito.</strong>
             <p>
-              Na demonstração, o acesso Premium é encerrado imediatamente. Em produção, você
-              mantém os benefícios até o fim do período já pago.
+              O Premium concedido por voucher vale até o fim do período liberado e não
+              renova automaticamente.
             </p>
           </div>
         </div>

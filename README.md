@@ -54,18 +54,11 @@ pnpm build
 pnpm preview
 ```
 
-### Contas de demonstração
+### Contas
 
-No modo demonstração, abra **Entrar → Explorar com uma conta de demonstração**. A senha padrão é `harmony123`.
-
-| Perfil | E-mail | O que explorar |
-| --- | --- | --- |
-| Músico | `ana@harmonylink.app` | Agenda, convites, perfil, avaliações, upgrade e vouchers |
-| Igreja | `igreja@harmonylink.app` | Busca, favoritos, convites, pagamento protegido e plano Igreja Premium |
-| Híbrido | `isabela@harmonylink.app` | Tela de seleção de perfil e alternância entre contextos |
-| Admin | `admin@harmonylink.app` | Backoffice, voucher generator, pessoas e financeiro |
-
-Código de cortesia demonstrativo: **HARMONY3** (3 meses de Premium, disponível para músico ou igreja).
+Não há ambiente de demonstração nem contas prontas: crie uma conta real em
+**Criar conta**, confirme o e-mail e entre. O administrador é definido em
+`app_metadata.role = 'admin'` no Supabase Auth.
 
 ### Testes de fumaça
 
@@ -75,7 +68,7 @@ Com `pnpm preview` rodando em `http://127.0.0.1:4173` e o Google Chrome instalad
 pnpm test:e2e
 ```
 
-Os testes cobrem rotas públicas, login, agenda, aprovação de convite, voucher, exportação LGPD, busca, favoritos, convites em lote, backoffice, roteamento híbrido e layout mobile. Para usar outro navegador, defina `CHROME_PATH`.
+Os testes cobrem as rotas públicas e garantem que não há contas nem textos de demonstração. Para usar outro navegador, defina `CHROME_PATH`.
 
 ## Estrutura do projeto
 
@@ -83,7 +76,7 @@ Os testes cobrem rotas públicas, login, agenda, aprovação de convite, voucher
 src/
   components/      # UI, cards, modais de agendamento e página de planos
   context/         # AppContext: sessão, dados, reputação, agenda, vouchers
-  data/            # seed demonstrativo, estados, cidades/IBGE e anúncios
+  data/            # estados, cidades/IBGE e coordenadas
   lib/             # utilitários, calendário .ics, geolocalização e Supabase
   pages/           # landing, autenticação, perfis públicos, app e admin
 supabase/
@@ -93,7 +86,7 @@ supabase/
 docs/
   ARCHITECTURE.md  # decisões, fluxos e modelo de dados
   LGPD.md          # inventário de dados, bases legais e operação
-  ASSETS.md        # créditos das fotografias de demonstração
+  ASSETS.md        # créditos das fotografias
 ```
 
 ## GitHub Pages
@@ -168,7 +161,7 @@ O `HashRouter` e o `base: './'` fazem a aplicação funcionar em project pages s
 9. Copie `.env.example` para `.env.local` e preencha as variáveis do frontend.
 
 > [!IMPORTANT]
-> **Estado desta entrega.** O frontend incluído é um protótipo funcional em modo demonstração, com persistência local para permitir avaliar todos os fluxos sem credenciais. O schema Supabase, as políticas RLS, as RPCs, o storage e as Edge Functions estão prontos em `supabase/`; a ativação do adaptador remoto no frontend e a publicação real dependem de um projeto Supabase e de um repositório GitHub com as credenciais do titular. Nenhuma credencial foi fornecida neste ambiente.
+> **Estado atual.** O frontend está ligado ao Supabase do Harmony Conecta (contas, perfis, agenda, convites, avaliações, notificações, favoritos, vouchers e LGPD). Pagamento online/assinatura paga ainda não estão ligados a um gateway.
 
 ## Segurança e LGPD
 
@@ -186,7 +179,7 @@ Leia [docs/LGPD.md](docs/LGPD.md) para o inventário de dados e o playbook de di
 
 ## Roteiro pós-MVP
 
-- Ativar o adaptador Supabase no frontend e testes de integração ponta a ponta.
+- Testes de integração ponta a ponta com contas reais.
 - Integrar o checkout Stripe ao modal de pagamento (o fluxo visual já existe).
 - Implementar chat interno entre músicos e igrejas.
 - Push real com VAPID + inscrição persistida.
@@ -196,4 +189,4 @@ Leia [docs/LGPD.md](docs/LGPD.md) para o inventário de dados e o playbook de di
 
 ## Licença e assets
 
-Código e identidade visual: projeto Harmony Link. As fotografias usadas na demonstração são provenientes do Unsplash e estão creditadas em [docs/ASSETS.md](docs/ASSETS.md). Substitua-as por conteúdo licenciado da marca antes de uma publicação comercial.
+Código e identidade visual: projeto Harmony Conecta. As fotografias são provenientes do Unsplash e estão creditadas em [docs/ASSETS.md](docs/ASSETS.md). Substitua-as por conteúdo licenciado da marca antes de uma publicação comercial.

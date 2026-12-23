@@ -65,7 +65,7 @@ export default function AdminVouchers() {
     addToast({ title: 'Código copiado', description: code, tone: 'success' });
   }
 
-  function handleGenerate(event: FormEvent) {
+  async function handleGenerate(event: FormEvent) {
     event.preventDefault();
     setFormError('');
     if (!campaign.trim()) {
@@ -73,7 +73,7 @@ export default function AdminVouchers() {
       return;
     }
     try {
-      const result = generateVouchers({
+      const result = await generateVouchers({
         quantity,
         audience,
         campaign,

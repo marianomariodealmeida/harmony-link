@@ -20,7 +20,7 @@ export interface User {
   lgpdConsentAt: string | null;
   marketingOptIn: boolean;
   createdAt: string;
-  isDemo?: boolean;
+  emailConfirmationPending?: boolean;
 }
 
 export interface Musician {
@@ -166,14 +166,12 @@ export interface Ad {
   tone: 'navy' | 'cream' | 'gold';
 }
 
-export interface DemoAccount {
+export interface Account {
   user: User;
-  password: string;
 }
 
-export interface DemoDatabase {
-  version: number;
-  accounts: DemoAccount[];
+export interface AppDatabase {
+  accounts: Account[];
   musicians: Musician[];
   churches: Church[];
   availability: Availability[];
@@ -183,6 +181,7 @@ export interface DemoDatabase {
   vouchers: Voucher[];
   favorites: Favorite[];
   lgpdRequests: LgpdRequest[];
+  ads: Ad[];
 }
 
 export interface SearchFilters {

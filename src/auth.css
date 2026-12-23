@@ -251,100 +251,18 @@
   color: var(--green);
 }
 
-.demo-toggle {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  margin-top: 20px;
-  padding: 11px;
-  border: 1px dashed var(--line-strong);
-  border-radius: 9px;
-  font-size: 9.5px;
-  font-weight: 600;
-  color: var(--navy-700);
-  transition: background 0.2s ease, border-color 0.2s ease;
-}
 
-.demo-toggle:hover {
-  background: var(--cream);
-  border-color: var(--gold-600);
-}
 
-.demo-toggle svg { color: var(--gold-700); }
 
-.demo-accounts {
-  display: grid;
-  gap: 6px;
-  margin-top: 8px;
-  padding: 10px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--cream);
-  animation: fade-in 0.25s ease;
-}
 
-.demo-account {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 8px 9px;
-  border-radius: 7px;
-  background: var(--white);
-  border: 1px solid transparent;
-  text-align: left;
-  transition: border-color 0.2s ease, transform 0.2s ease;
-}
 
-.demo-account:hover {
-  border-color: var(--gold-600);
-  transform: translateX(2px);
-}
 
-.demo-account__icon {
-  width: 30px;
-  height: 30px;
-  border-radius: 7px;
-  background: var(--cream);
-  color: var(--gold-700);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-}
 
-.demo-account > span:nth-child(2) {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
 
-.demo-account strong {
-  font-size: 9.5px;
-  color: var(--navy-900);
-}
 
-.demo-account small {
-  font-size: 8px;
-  color: var(--muted);
-}
 
-.demo-account > svg { color: var(--muted-light); }
 
-.demo-accounts__note {
-  text-align: center;
-  font-size: 8px;
-  color: var(--muted);
-  padding-top: 3px;
-}
 
-.demo-accounts__note code {
-  color: var(--navy-800);
-  background: rgba(30, 58, 95, 0.07);
-  border-radius: 3px;
-  padding: 1px 4px;
-}
 
 /* Signup role picker */
 .role-picker {

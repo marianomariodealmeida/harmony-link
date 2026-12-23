@@ -47,6 +47,7 @@ import {
   asset,
 } from '../../../components/ui';
 import { UpgradeGateModal } from '../../../components/BookingModals';
+import { uploadPortfolioVideo, uploadPublicImage } from '../../../lib/supabase';
 
 function SocialPill({
   icon,
@@ -112,7 +113,7 @@ export function MusicianProfileEditor({
     if (!file) return;
     try {
       const data = await readImageFile(file, 900);
-      patch({ photoUrl: data });
+      patch({ photoUrl: await uploadPublicImage('avatars', data) });
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'Não foi possível carregar a imagem.');
     }
@@ -125,19 +126,14 @@ export function MusicianProfileEditor({
       setShowUpgrade(true);
       return;
     }
-    if (file.size > 2 * 1024 * 1024) {
-      setError('No ambiente de demonstração, use um vídeo de até 2 MB ou informe uma URL. Em produção, o Supabase Storage aceita arquivos maiores.');
+    if (file.size > 50 * 1024 * 1024) {
+      setError('Use um vídeo de até 50 MB ou informe uma URL.');
       return;
     }
     setUploading(true);
     try {
-      const data = await new Promise<string>((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(String(reader.result));
-        reader.onerror = () => reject(new Error('Falha ao ler o vídeo.'));
-        reader.readAsDataURL(file);
-      });
-      patch({ videoUrls: [...(form.videoUrls ?? []), data] });
+      const url = await uploadPortfolioVideo(file);
+      patch({ videoUrls: [...(form.videoUrls ?? []), url] });
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'Não foi possível carregar o vídeo.');
     } finally {
@@ -402,7 +398,7 @@ export function MusicianProfileEditor({
               <input type="file" accept="video/*" onChange={handleVideo} hidden />
             </label>
           </div>
-          <p className="field__hint">No ambiente de demonstração, os arquivos ficam no navegador. Em produção, são armazenados no Supabase Storage com criptografia e políticas de acesso.</p>
+          <p className="field__hint">Os arquivos ficam no armazenamento seguro da plataforma, com políticas de acesso.</p>
         </div>
 
         {error && <p className="form-alert" style={{ marginTop: 16 }}>{error}</p>}

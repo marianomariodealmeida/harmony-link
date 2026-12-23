@@ -1,4 +1,4 @@
--- Harmony Link · 004 · Storage buckets, ownership policies and initial B2B inventory
+-- Harmony Conecta · 004 · Storage buckets and ownership policies
 begin;
 
 -- ---------------------------------------------------------------------------
@@ -109,60 +109,5 @@ create policy "owners delete their images"
     bucket_id in ('avatars', 'church-photos')
     and (storage.foldername(name))[1] = auth.uid()::text
   );
-
--- ---------------------------------------------------------------------------
--- B2B advertising inventory (samples; replace href with real partner URLs)
--- ---------------------------------------------------------------------------
-insert into public.advertisements (
-  id, sponsor, title, description, cta, href, placement, tone, monthly_value_cents, active, ends_at
-)
-values
-  (
-    'd2f7ad26-7c73-4d3f-8df2-87e6f6f4a101',
-    'Casa da Música',
-    'Seu próximo timbre começa aqui',
-    'Instrumentos e equipamentos com curadoria para músicos de igreja. 10% off com o cupom HARMONY.',
-    'Conhecer a loja',
-    'https://example.com/casa-da-musica',
-    'landing',
-    'navy',
-    85000,
-    true,
-    now() + interval '12 months'
-  ),
-  (
-    'd2f7ad26-7c73-4d3f-8df2-87e6f6f4a102',
-    'Academia Harmonia',
-    'Aulas de música com propósito',
-    'Professor particular de violão, piano e canto. Primeira aula experimental gratuita.',
-    'Agendar aula',
-    'https://example.com/academia-harmonia',
-    'dashboard',
-    'cream',
-    49000,
-    true,
-    now() + interval '12 months'
-  ),
-  (
-    'd2f7ad26-7c73-4d3f-8df2-87e6f6f4a103',
-    'Ateliê de Cordas',
-    'Cordas que acompanham sua jornada',
-    'Manutenção, encordoamento e acessórios para violão e guitarra em São Paulo.',
-    'Ver serviços',
-    'https://example.com/atelie-de-cordas',
-    'search',
-    'gold',
-    32000,
-    true,
-    now() + interval '12 months'
-  )
-on conflict (id) do update
-set
-  sponsor = excluded.sponsor,
-  title = excluded.title,
-  description = excluded.description,
-  href = excluded.href,
-  placement = excluded.placement,
-  active = excluded.active;
 
 commit;

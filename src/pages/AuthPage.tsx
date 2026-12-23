@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -28,7 +28,7 @@ import {
 
 export default function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
   const isLogin = mode === 'login';
-  const { login, loginAs, signup, db } = useApp();
+  const { login, signup, requestPasswordReset } = useApp();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [roles, setRoles] = useState<Array<'musician' | 'church'>>(
@@ -44,47 +44,8 @@ export default function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const [showDemo, setShowDemo] = useState(false);
+  const [notice, setNotice] = useState('');
   const { cities, loading: loadingCities } = useCities(state);
-
-  const demoAccounts = useMemo(
-    () =>
-      db.accounts
-        .filter((account) =>
-          [
-            'ana@harmonylink.app',
-            'igreja@harmonylink.app',
-            'isabela@harmonylink.app',
-            'admin@harmonylink.app',
-          ].includes(account.user.email),
-        )
-        .map((account) => {
-          const presentation: Record<string, { title: string; description: string; icon: typeof Guitar }> = {
-            'ana@harmonylink.app': {
-              title: 'Músico',
-              description: 'Ana Clara · vocal e violão',
-              icon: Guitar,
-            },
-            'igreja@harmonylink.app': {
-              title: 'Igreja',
-              description: 'Comunidade da Graça · São Paulo',
-              icon: Church,
-            },
-            'isabela@harmonylink.app': {
-              title: 'Músico + Igreja',
-              description: 'Isabela Martins · perfil híbrido',
-              icon: UserRound,
-            },
-            'admin@harmonylink.app': {
-              title: 'Administração',
-              description: 'Backoffice Harmony Conecta',
-              icon: ShieldCheck,
-            },
-          };
-          return { account, ...presentation[account.user.email] };
-        }),
-    [db.accounts],
-  );
 
   function toggleRole(role: 'musician' | 'church') {
     setRoles((current) => {
@@ -124,9 +85,14 @@ export default function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
           lgpdConsent: consent,
           marketingOptIn: marketing,
         });
-        navigate(created.roles.length > 1 ? '/escolher-perfil' : postLoginPath(created), {
-          replace: true,
-        });
+        if (created.emailConfirmationPending) {
+          setNotice('Conta criada! Confirme seu e-mail pelo link que enviamos e depois entre.');
+          navigate('/entrar', { replace: true });
+        } else {
+          navigate(created.roles.length > 1 ? '/escolher-perfil' : postLoginPath(created), {
+            replace: true,
+          });
+        }
       }
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'Não foi possível continuar.');
@@ -135,16 +101,18 @@ export default function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
     }
   }
 
-  async function handleDemoLogin(demoEmail: string) {
+  async function handleForgotPassword() {
     setError('');
-    setLoading(true);
+    setNotice('');
+    if (!email.trim()) {
+      setError('Informe seu e-mail para receber o link de recuperação.');
+      return;
+    }
     try {
-      const logged = await loginAs(demoEmail);
-      navigate(postLoginPath(logged), { replace: true });
+      await requestPasswordReset(email);
+      setNotice('Se houver uma conta com este e-mail, enviamos um link de recuperação.');
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Conta indisponível.');
-    } finally {
-      setLoading(false);
+      setError(caught instanceof Error ? caught.message : 'Não foi possível enviar o e-mail.');
     }
   }
 
@@ -234,45 +202,17 @@ export default function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
                     <span className="checkbox__box"><span /></span>
                     <span>Lembrar de mim</span>
                   </label>
-                  <button type="button" className="auth-link" onClick={() => setError('No ambiente de demonstração, use uma das contas abaixo ou crie uma nova conta.')}>
+                  <button type="button" className="auth-link" onClick={handleForgotPassword}>
                     Esqueci minha senha
                   </button>
                 </div>
+                {notice && <p className="form-alert" role="status">{notice}</p>}
                 {error && <p className="form-alert" role="alert">{error}</p>}
                 <Button type="submit" size="lg" block disabled={loading}>
                   {loading ? 'Entrando...' : 'Entrar na minha conta'} {!loading && <ArrowRight size={16} />}
                 </Button>
               </form>
 
-              <button
-                type="button"
-                className="demo-toggle"
-                onClick={() => setShowDemo((current) => !current)}
-              >
-                <Sparkles size={14} />
-                {showDemo ? 'Ocultar contas de demonstração' : 'Explorar com uma conta de demonstração'}
-              </button>
-
-              {showDemo && (
-                <div className="demo-accounts">
-                  {demoAccounts.map((item) => (
-                    <button
-                      key={item.account.user.id}
-                      type="button"
-                      className="demo-account"
-                      onClick={() => handleDemoLogin(item.account.user.email)}
-                      disabled={loading}
-                    >
-                      <span className="demo-account__icon"><item.icon size={16} /></span>
-                      <span><strong>{item.title}</strong><small>{item.description}</small></span>
-                      <ArrowRight size={14} />
-                    </button>
-                  ))}
-                  <p className="demo-accounts__note">
-                    Senha para todas: <code>harmony123</code>
-                  </p>
-                </div>
-              )}
 
               <p className="auth-switch">
                 Ainda não tem uma conta? <Link to="/criar-conta">Criar conta gratuita</Link>

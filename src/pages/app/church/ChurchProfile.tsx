@@ -39,6 +39,7 @@ import {
   Textarea,
   asset,
 } from '../../../components/ui';
+import { uploadPublicImage } from '../../../lib/supabase';
 
 const DAYS = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
 
@@ -65,7 +66,7 @@ function ChurchProfileEditor({ open, onClose }: { open: boolean; onClose: () => 
     const file = event.target.files?.[0];
     if (!file) return;
     try {
-      patch({ photoUrl: await readImageFile(file, 1200) });
+      patch({ photoUrl: await uploadPublicImage('church-photos', await readImageFile(file, 1200)) });
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'Não foi possível carregar a imagem.');
     }

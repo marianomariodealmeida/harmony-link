@@ -565,7 +565,7 @@ export function PaymentModal({
         </div>
       )}
       <p className="modal-policy">
-        <Lock size={12} /> Ambiente de demonstração. A cobrança real é processada por gateway certificado PCI-DSS em produção.
+        <Lock size={12} /> O pagamento online ainda não está disponível. Combine o cachê diretamente com o músico por enquanto.
       </p>
       {error && <p className="form-alert" style={{ marginTop: 12 }}>{error}</p>}
     </Modal>

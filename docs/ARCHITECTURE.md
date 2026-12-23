@@ -26,13 +26,13 @@ flowchart LR
 ### Frontend (esta entrega)
 
 - `src/App.tsx` define as rotas com `HashRouter` (compatível com GitHub Pages).
-- `src/context/AppContext.tsx` é a camada de estado da demonstração: sessão, perfis, agenda, reservas, avaliações, notificações, vouchers e consentimentos. Persiste em `localStorage` com chave versionada.
+- `src/context/AppContext.tsx` é a camada de estado ligada ao Supabase: sessão real, perfis, agenda, reservas, avaliações, notificações, vouchers e consentimentos lidos e escritos no banco (RLS/RPC). Sem dados locais de exemplo.
 - `src/pages/app/AppLayout.tsx` concentra navegação, guardas de papel e a experiência responsiva.
 - `src/components/BookingModals.tsx` implementa as transições de convite, pagamento, cancelamento e avaliação.
 - `src/components/PlanPage.tsx` concentra o modelo de monetização e o fluxo visual de voucher/assinatura.
 - `src/lib/utils.ts` contém regras compartilhadas de tempo: turno, cancelamento de 48h, janela de avaliação de 12h, taxa de 8% e geração de `.ics`.
 
-O **modo demonstração** é intencional: permite avaliar a experiência completa sem provisionar infraestrutura. O botão de login oferece contas prontas e o estado é isolado no navegador.
+Não há ambiente de demonstração: contas e dados são reais, e um banco vazio mostra estados vazios.
 
 ### Backend de produção
 
@@ -125,7 +125,7 @@ Fluxo **separate charges & transfers** (Stripe):
 6. A taxa de 8% permanece na plataforma. O app mostra o detalhamento antes de pagar.
 7. `process-refunds` devolve integralmente pagamentos de eventos cancelados antes do repasse; o webhook `charge.refunded` mantém o estado consistente.
 
-O frontend de demonstração simula o passo 3–5 no modal de pagamento. Nenhum dado de cartão passa pelo Harmony Link.
+O pagamento online ainda não está ligado a um gateway; o modal informa isso e nenhum dado de cartão é coletado.
 
 ## 6. Notificações
 

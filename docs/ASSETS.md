@@ -1,6 +1,6 @@
-# Créditos dos assets de demonstração
+# Créditos dos assets
 
-As fotografias abaixo foram baixadas localmente do Unsplash para que a demonstração funcione sem depender de hotlinks. Para uma publicação comercial, substitua por um banco de imagens licenciado ou por conteúdo próprio da marca.
+As fotografias abaixo foram baixadas localmente do Unsplash para não depender de hotlinks. Para uma publicação comercial, substitua por um banco de imagens licenciado ou por conteúdo próprio da marca.
 
 | Arquivo | Origem |
 | --- | --- |
@@ -23,6 +23,6 @@ As fotografias abaixo foram baixadas localmente do Unsplash para que a demonstra
 | `avatar-isabela.jpg` | https://images.unsplash.com/photo-1531123897727-8f129e1688ce |
 | `guitar-store.jpg` | https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4 |
 
-O uso segue a [Unsplash License](https://unsplash.com/license). Nomes, biografias, igrejas, avaliações e eventos são fictícios e foram criados para a demonstração.
+O uso segue a [Unsplash License](https://unsplash.com/license).
 
 Identidade visual, logotipo Harmony Link, ilustrações SVG e componentes de interface são originais deste projeto.

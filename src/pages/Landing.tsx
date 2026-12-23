@@ -26,7 +26,6 @@ import {
   Youtube,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { ADS } from '../data/seed';
 import { formatBRLShort } from '../lib/utils';
 import { MusicianCard } from '../components/MusicianCard';
 import {
@@ -154,25 +153,9 @@ function Hero() {
             </Link>
           </div>
           <div className="hero__trust">
-            <div className="avatar-stack">
-              {db.musicians.slice(0, 4).map((musician) => (
-                <Avatar
-                  key={musician.id}
-                  src={musician.photoUrl}
-                  name={musician.name}
-                  size="sm"
-                />
-              ))}
-              <span className="avatar avatar--sm avatar--more">+2k</span>
-            </div>
-            <div>
-              <div className="hero__stars">
-                {Array.from({ length: 5 }).map((_, index) => (
-                  <Star key={index} size={13} fill="currentColor" />
-                ))}
-                <strong>4,9</strong>
-              </div>
-              <span>Mais de 2.400 encontros com propósito</span>
+            <div className="hero__stars">
+              <ShieldCheck size={15} />
+              <span>Perfis reais, agenda de disponibilidade e avaliações após cada encontro</span>
             </div>
           </div>
         </div>
@@ -188,25 +171,36 @@ function Hero() {
             <div className="hero__photo-shade" />
             <div className="hero__now">
               <span className="live-dot" />
-              <span>Domingo, 19h</span>
-              <strong>Comunidade da Graça</strong>
+              <span>Próximo culto</span>
+              <strong>Equipe em harmonia</strong>
             </div>
           </div>
 
-          <div className="floating-card floating-card--profile">
-            <div className="floating-card__top">
-              <Avatar src={featured.photoUrl} name={featured.name} size="md" verified />
-              <div>
-                <strong>{featured.name}</strong>
-                <span>Vocal · Violão</span>
+          {featured ? (
+            <div className="floating-card floating-card--profile">
+              <div className="floating-card__top">
+                <Avatar src={featured.photoUrl} name={featured.name} size="md" verified={featured.verified} />
+                <div>
+                  <strong>{featured.name}</strong>
+                  <span>{featured.instruments.join(' · ') || 'Músico'}</span>
+                </div>
               </div>
-              <PremiumBadge>Top</PremiumBadge>
+              <div className="floating-card__rating">
+                <Rating value={featured.rating} count={featured.reviewCount} />
+                <span>{featured.city}</span>
+              </div>
             </div>
-            <div className="floating-card__rating">
-              <Rating value={featured.rating} count={featured.reviewCount} />
-              <span>Disponível sábado</span>
+          ) : (
+            <div className="floating-card floating-card--profile">
+              <div className="floating-card__top">
+                <span className="floating-card__icon"><Music2 size={18} /></span>
+                <div>
+                  <strong>Seja um dos primeiros</strong>
+                  <span>Crie seu perfil de músico ou igreja</span>
+                </div>
+              </div>
             </div>
-          </div>
+          )}
 
           <div className="floating-card floating-card--schedule">
             <div className="schedule-icon">
@@ -226,20 +220,6 @@ function Hero() {
         </div>
       </div>
 
-      <div className="container hero__proof">
-        <span className="hero__proof-label">Comunidades que já fazem parte</span>
-        <div className="hero__proof-logos">
-          <span>Comunidade da Graça</span>
-          <i />
-          <span>Batista Central</span>
-          <i />
-          <span>Nova Vida</span>
-          <i />
-          <span>Luz do Mundo</span>
-          <i />
-          <span>Vila Nova</span>
-        </div>
-      </div>
     </section>
   );
 }
@@ -358,10 +338,10 @@ function ProductShowcase() {
                   </div>
                   <div className="mock-search-head">
                     <div>
-                      <span className="kicker">Boa noite, Comunidade</span>
+                      <span className="kicker">Para igrejas</span>
                       <h4>Encontre o som do seu próximo culto.</h4>
                     </div>
-                    <Badge tone="success" dot>6 disponíveis</Badge>
+                    <Badge tone="success" dot>{db.musicians.length} músicos cadastrados</Badge>
                   </div>
                   <div className="mock-filters">
                     <span>Adoração <ChevronRight size={11} /></span>
@@ -372,28 +352,30 @@ function ProductShowcase() {
                   <div className="mock-cards">
                     {db.musicians.slice(0, 2).map((musician) => (
                       <div className="mock-musician" key={musician.id}>
-                        <Avatar src={musician.photoUrl} name={musician.name} size="md" verified />
+                        <Avatar src={musician.photoUrl} name={musician.name} size="md" verified={musician.verified} />
                         <div>
                           <strong>{musician.name}</strong>
-                          <span>{musician.instruments[0]}</span>
+                          <span>{musician.instruments[0] ?? 'Músico'}</span>
                           <Rating value={musician.rating} count={musician.reviewCount} />
                         </div>
-                        <span className="mock-musician__match">98%</span>
                       </div>
                     ))}
+                    {db.musicians.length === 0 && (
+                      <p className="mock-empty">Nenhum músico cadastrado ainda. Seja o primeiro a fazer parte.</p>
+                    )}
                   </div>
                   <div className="mock-schedule">
                     <CalendarDays size={16} />
                     <div>
-                      <strong>Domingo · 19h</strong>
-                      <span>Vila Mariana, São Paulo</span>
+                      <strong>Convite de agenda</strong>
+                      <span>Data, turno e mensagem</span>
                     </div>
                     <span className="mock-schedule__cta">Convidar</span>
                   </div>
                 </div>
                 <div className="mock-float">
                   <span className="mock-float__icon"><Users size={15} /></span>
-                  <div><strong>Banda completa</strong><span>3 convites em 1 clique</span></div>
+                  <div><strong>Banda completa</strong><span>Convites em lote</span></div>
                   <CheckCircle2 size={16} className="text-green" />
                 </div>
               </div>
@@ -425,10 +407,10 @@ function ProductShowcase() {
                   </div>
                   <div className="mock-search-head">
                     <div>
-                      <span className="kicker">Dezembro de 2026</span>
-                      <h4>Olá, Ana. Sua agenda está aberta.</h4>
+                      <span className="kicker">Sua agenda</span>
+                      <h4>Abra os dias em que você pode servir.</h4>
                     </div>
-                    <Badge tone="success" dot>4 datas</Badge>
+                    <Badge tone="success" dot>Disponibilidade</Badge>
                   </div>
                   <div className="mini-calendar">
                     {['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].map((day, index) => (
@@ -446,10 +428,10 @@ function ProductShowcase() {
                   <div className="mock-request">
                     <div className="mock-request__head">
                       <span className="mock-request__icon"><Mail size={14} /></span>
-                      <div><strong>Novo convite de agenda</strong><span>há 2 horas</span></div>
+                      <div><strong>Novo convite de agenda</strong><span>com os detalhes do culto</span></div>
                       <Badge tone="warning">Novo</Badge>
                     </div>
-                    <p>“Ana, seria uma alegria ter você no nosso culto de domingo...”</p>
+                    <p>Você aprova ou recusa cada convite com uma mensagem.</p>
                     <div className="mock-request__buttons">
                       <span className="is-primary">Aprovar</span>
                       <span>Conversar</span>
@@ -458,7 +440,7 @@ function ProductShowcase() {
                 </div>
                 <div className="mock-float mock-float--rating">
                   <div className="mock-float__star"><Star size={15} fill="currentColor" /></div>
-                  <div><strong>4,9 de 5</strong><span>32 avaliações</span></div>
+                  <div><strong>Avaliações mútuas</strong><span>após cada encontro</span></div>
                 </div>
               </div>
             </>
@@ -488,6 +470,9 @@ function FeaturedMusicians() {
             </Link>
           }
         />
+        {db.musicians.length === 0 ? (
+          <p className="empty-state">Nenhum músico cadastrado ainda. Crie sua conta e seja um dos primeiros a fazer parte.</p>
+        ) : (
         <div className="musicians-grid">
           {db.musicians.slice(0, 3).map((musician, index) => (
             <ScrollReveal key={musician.id} className={`delay-${index}`}>
@@ -495,70 +480,7 @@ function FeaturedMusicians() {
             </ScrollReveal>
           ))}
         </div>
-      </div>
-    </section>
-  );
-}
-
-const testimonials = [
-  {
-    quote:
-      'Antes eu mandava mensagem para cinco pessoas e rezava. Hoje abro o Harmony, vejo quem está disponível e fecho a escala no mesmo dia. A paz que isso trouxe para o nosso ministério não tem preço.',
-    name: 'Rebeca Nogueira',
-    role: 'Líder de louvor · Comunidade da Graça',
-    photo: 'images/avatar-ana.jpg',
-  },
-  {
-    quote:
-      'Moro em Campinas e toco em igrejas de toda a região. A agenda organizada e o pagamento protegido me deram segurança para viver da música com propósito.',
-    name: 'Marcos Vinícius',
-    role: 'Baterista · Campinas',
-    photo: 'images/avatar-marcos.jpg',
-  },
-  {
-    quote:
-      'O que mais me marcou foi a avaliação mútua. A gente constrói reputação com cuidado, e isso muda a forma como as igrejas nos enxergam.',
-    name: 'Júlia Ferraz',
-    role: 'Pianista · São Paulo',
-    photo: 'images/avatar-julia.jpg',
-  },
-];
-
-function Testimonials() {
-  return (
-    <section className="section testimonials">
-      <div className="container">
-        <SectionHeading
-          eyebrow="Histórias que soam bem"
-          title={
-            <>
-              A confiança é o nosso <em>tom</em>.
-            </>
-          }
-          align="center"
-        />
-        <div className="testimonial-grid">
-          {testimonials.map((testimonial, index) => (
-            <ScrollReveal key={testimonial.name}>
-              <figure className={`testimonial ${index === 1 ? 'testimonial--navy' : ''}`}>
-                <Quote size={28} className="testimonial__quote" />
-                <blockquote>{testimonial.quote}</blockquote>
-                <figcaption>
-                  <Avatar src={testimonial.photo} name={testimonial.name} size="md" />
-                  <div>
-                    <strong>{testimonial.name}</strong>
-                    <span>{testimonial.role}</span>
-                  </div>
-                  <div className="testimonial__stars">
-                    {Array.from({ length: 5 }).map((_, star) => (
-                      <Star key={star} size={11} fill="currentColor" />
-                    ))}
-                  </div>
-                </figcaption>
-              </figure>
-            </ScrollReveal>
-          ))}
-        </div>
+        )}
       </div>
     </section>
   );
@@ -662,6 +584,8 @@ function Pricing() {
 }
 
 function AdsSection() {
+  const { db } = useApp();
+  const ads = db.ads.filter((ad) => ad.placement === 'landing').slice(0, 2);
   return (
     <section className="section ads-section">
       <div className="container">
@@ -673,12 +597,12 @@ function AdsSection() {
               Lojas de instrumentos, escolas de música e marcas que acreditam no servir podem
               dialogar com uma comunidade engajada, de forma nativa e respeitosa.
             </p>
-            <a href="mailto:parcerias@harmonylink.app" className="btn btn--outline-light">
+            <a href="mailto:parcerias@harmonyconecta.com.br" className="btn btn--outline-light">
               Quero ser parceiro <ArrowUpRight size={16} />
             </a>
           </div>
           <div className="ad-cards">
-            {ADS.slice(0, 2).map((ad) => (
+            {ads.map((ad) => (
               <a href={ad.href} className="ad-preview" key={ad.id} target="_blank" rel="noreferrer">
                 <span className="ad-preview__tag">Patrocinado</span>
                 <div className={`ad-preview__art ad-preview__art--${ad.tone}`}>
@@ -783,7 +707,7 @@ function Footer() {
             <strong>Harmony Conecta</strong>
             <Link to="/sobre">Sobre nós</Link>
             <Link to="/seguranca">Segurança</Link>
-            <a href="mailto:parcerias@harmonylink.app">Parcerias</a>
+            <a href="mailto:parcerias@harmonyconecta.com.br">Parcerias</a>
             <a href="mailto:oi@harmonylink.app">Contato</a>
           </div>
           <div className="footer__column">
@@ -814,8 +738,7 @@ export default function Landing() {
         <HowItWorks />
         <ProductShowcase />
         <FeaturedMusicians />
-        <Testimonials />
-        <Pricing />
+          <Pricing />
         <AdsSection />
         <TrustBand />
         <FinalCta />

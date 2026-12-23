@@ -52,9 +52,9 @@ export default function AdminDashboard() {
       </div>
 
       <div className="stats-grid stats-grid--four">
-        <Stat label="GMV protegido" value={formatBRL(gmv)} icon={<Wallet size={16} />} trend="Volume transacionado na demonstração" />
+        <Stat label="GMV protegido" value={formatBRL(gmv)} icon={<Wallet size={16} />} trend="Volume de cachês pagos" />
         <Stat label="Receita de intermediação" value={formatBRL(revenue)} icon={<TrendingUp size={16} />} trend="Taxa de 8% por evento" />
-        <Stat label="Pessoas na comunidade" value={db.accounts.length + db.musicians.length - 2} icon={<Users size={16} />} trend={`${db.musicians.length} músicos · ${db.churches.length} igrejas`} />
+        <Stat label="Pessoas na comunidade" value={db.accounts.length} icon={<Users size={16} />} trend={`${db.musicians.length} músicos · ${db.churches.length} igrejas`} />
         <Stat label="Vouchers ativos" value={activeVouchers.length} icon={<Ticket size={16} />} trend={`${redeemedVouchers.length} resgatados em cortesia`} />
       </div>
 
