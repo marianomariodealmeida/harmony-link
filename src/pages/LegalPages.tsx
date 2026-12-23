@@ -94,7 +94,7 @@ function LegalShell({
       <footer className="legal-footer">
         <div className="container">
           <Logo />
-          <span>© {new Date().getFullYear()} Harmony Conecta. Feito com fé e boa música.</span>
+          <span>© 2026 Harmony Conecta feito por MZN Sistems. Todos os direitos reservados.</span>
           <div><Link to="/privacidade">Privacidade</Link><Link to="/termos">Termos</Link><Link to="/seguranca">Segurança</Link></div>
         </div>
       </footer>
@@ -651,7 +651,7 @@ export function AboutPage() {
       <footer className="legal-footer">
         <div className="container">
           <Logo />
-          <span>© {new Date().getFullYear()} Harmony Conecta. Feito com fé e boa música.</span>
+          <span>© 2026 Harmony Conecta feito por MZN Sistems. Todos os direitos reservados.</span>
           <div><Link to="/privacidade">Privacidade</Link><Link to="/termos">Termos</Link></div>
         </div>
       </footer>

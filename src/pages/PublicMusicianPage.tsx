@@ -272,7 +272,7 @@ export default function PublicMusicianPage() {
       <footer className="public-footer">
         <div className="container public-footer__inner">
           <Logo />
-          <span>© {new Date().getFullYear()} Harmony Conecta · Música que conecta propósito.</span>
+          <span>© 2026 Harmony Conecta feito por MZN Sistems. Todos os direitos reservados.</span>
           <div>
             <Link to="/privacidade">Privacidade</Link>
             <Link to="/termos">Termos</Link>

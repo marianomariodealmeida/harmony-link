@@ -719,7 +719,7 @@ function Footer() {
           </div>
         </div>
         <div className="footer__bottom">
-          <span>© {new Date().getFullYear()} Harmony Conecta. Feito com fé e boa música.</span>
+          <span>© 2026 Harmony Conecta feito por MZN Sistems. Todos os direitos reservados.</span>
           <span>Brasil · Português (BR)</span>
         </div>
       </div>
