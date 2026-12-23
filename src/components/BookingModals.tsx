@@ -538,7 +538,7 @@ export function PaymentModal({
     >
       <div className="payment-secure">
         <ShieldCheck size={18} />
-        <p>O Harmony Link retém o valor até a realização do evento e repassa 92% ao músico com segurança.</p>
+        <p>O Harmony Conecta retém o valor até a realização do evento e repassa 92% ao músico com segurança.</p>
       </div>
       <FeeBreakdown feeCents={booking.feeCents} platformFeeCents={booking.platformFeeCents} />
       <div className="payment-methods">

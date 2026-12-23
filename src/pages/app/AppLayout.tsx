@@ -166,7 +166,7 @@ export function AppLayout() {
     };
     return map[label] ?? label.split(' ')[0];
   };
-  const meta = pageTitles[location.pathname] ?? { title: 'Harmony Link' };
+  const meta = pageTitles[location.pathname] ?? { title: 'Harmony Conecta' };
   const premium = isPremiumActive(user);
   const profileName =
     currentRole === 'musician' ? musician?.name ?? user?.name : church?.name ?? user?.name;
@@ -187,7 +187,7 @@ export function AppLayout() {
   }, [location.pathname]);
 
   useEffect(() => {
-    document.title = `${meta.title} · Harmony Link`;
+    document.title = `${meta.title} · Harmony Conecta`;
   }, [meta.title]);
 
   useEffect(() => {

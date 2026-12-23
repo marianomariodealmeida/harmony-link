@@ -62,7 +62,7 @@ export default function PrivacyPage() {
           <p className="eyebrow">Privacidade e seus direitos</p>
           <h2>Seus dados, sob o seu <em>cuidado.</em></h2>
           <p className="page-head__lead">
-            O Harmony Link nasceu com privacidade desde a concepção. Aqui você entende o que
+            O Harmony Conecta nasceu com privacidade desde a concepção. Aqui você entende o que
             guardamos, por quê e como exercer os seus direitos previstos na LGPD.
           </p>
         </div>
@@ -216,7 +216,7 @@ export default function PrivacyPage() {
           <section className="privacy-note">
             <AlertTriangle size={15} />
             <p>
-              O Harmony Link não solicita senhas, códigos ou dados de cartão por e-mail ou
+              O Harmony Conecta não solicita senhas, códigos ou dados de cartão por e-mail ou
               mensagem. Em caso de dúvida, fale conosco pelos canais oficiais.
             </p>
           </section>

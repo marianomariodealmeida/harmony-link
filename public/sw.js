@@ -1,10 +1,10 @@
-/* Harmony Link service worker · push notifications only (no aggressive caching). */
+/* Harmony Conecta service worker · push notifications only (no aggressive caching). */
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
 
 self.addEventListener('push', (event) => {
   let payload = {
-    title: 'Harmony Link',
+    title: 'Harmony Conecta',
     body: 'Você tem uma novidade na sua conta.',
     url: '/',
   };

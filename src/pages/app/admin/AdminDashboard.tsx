@@ -37,7 +37,7 @@ export default function AdminDashboard() {
     <div className="page-stack admin-page">
       <div className="page-head">
         <div>
-          <p className="eyebrow">Backoffice Harmony Link</p>
+          <p className="eyebrow">Backoffice Harmony Conecta</p>
           <h2>Visão geral da <em>comunidade.</em></h2>
           <p className="page-head__lead">
             Acompanhe o crescimento, as cortesias e a saúde financeira da plataforma.

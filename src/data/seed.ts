@@ -138,7 +138,7 @@ export const DEMO_ACCOUNTS = [
     user: adminUser,
     password: DEMO_PASSWORD,
     title: 'Administração',
-    description: 'Backoffice Harmony Link',
+    description: 'Backoffice Harmony Conecta',
   },
 ];
 

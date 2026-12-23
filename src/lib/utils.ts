@@ -216,7 +216,7 @@ export function googleCalendarUrl(booking: Booking, musicianName: string, church
     action: 'TEMPLATE',
     text: `${musicianName} · ${churchName}`,
     dates: `${compact(start)}/${compact(end)}`,
-    details: `Apresentação confirmada pelo Harmony Link.${booking.message ? `\n\nMensagem: ${booking.message}` : ''}`,
+    details: `Apresentação confirmada pelo Harmony Conecta.${booking.message ? `\n\nMensagem: ${booking.message}` : ''}`,
     location: booking.location,
   });
   return `https://calendar.google.com/calendar/render?${params.toString()}`;
@@ -229,7 +229,7 @@ export function downloadCalendarInvite(booking: Booking, musicianName: string, c
   const ics = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Harmony Link//Agenda//PT-BR',
+    'PRODID:-//Harmony Conecta//Agenda//PT-BR',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',
@@ -238,7 +238,7 @@ export function downloadCalendarInvite(booking: Booking, musicianName: string, c
     `DTSTART:${compact(start)}`,
     `DTEND:${compact(end)}`,
     `SUMMARY:${musicianName} · ${churchName}`,
-    `DESCRIPTION:Apresentação confirmada pelo Harmony Link.`,
+    `DESCRIPTION:Apresentação confirmada pelo Harmony Conecta.`,
     `LOCATION:${booking.location.replace(/,/g, '\\,')}`,
     'STATUS:CONFIRMED',
     'END:VEVENT',

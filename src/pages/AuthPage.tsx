@@ -77,7 +77,7 @@ export default function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
             },
             'admin@harmonylink.app': {
               title: 'Administração',
-              description: 'Backoffice Harmony Link',
+              description: 'Backoffice Harmony Conecta',
               icon: ShieldCheck,
             },
           };
@@ -162,7 +162,7 @@ export default function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
             <blockquote>
               “A música é o silêncio que encontra uma forma bonita de servir.”
             </blockquote>
-            <span>— Comunidade Harmony Link</span>
+            <span>— Comunidade Harmony Conecta</span>
           </div>
           <div className="auth-visual__foot">
             <ShieldCheck size={16} />

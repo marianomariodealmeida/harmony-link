@@ -73,16 +73,16 @@ export default function NotificationsPage() {
           new Promise<null>((resolve) => window.setTimeout(() => resolve(null), 2500)),
         ]);
         if (registration) {
-          await registration.showNotification('Harmony Link', {
+          await registration.showNotification('Harmony Conecta', {
             ...payload,
             icon: `${import.meta.env.BASE_URL}icon-192.png`,
             badge: `${import.meta.env.BASE_URL}icon-192.png`,
           });
         } else {
-          new Notification('Harmony Link', payload);
+          new Notification('Harmony Conecta', payload);
         }
       } else {
-        new Notification('Harmony Link', payload);
+        new Notification('Harmony Conecta', payload);
       }
       addToast({ title: 'Notificações ativadas', description: 'Você receberá avisos neste navegador.', tone: 'success' });
     } else {

@@ -24,7 +24,7 @@ export default function RoleSelectPage() {
   return (
     <div className="role-select">
       <header className="role-select__header">
-        <Link to="/" aria-label="Harmony Link"><Logo /></Link>
+        <Link to="/" aria-label="Harmony Conecta"><Logo /></Link>
         <div className="role-select__user">
           <Avatar src={user.avatarUrl} name={user.name} size="sm" />
           <div><strong>{user.name}</strong><span>{user.email}</span></div>

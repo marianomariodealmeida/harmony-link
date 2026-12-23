@@ -94,7 +94,7 @@ function LegalShell({
       <footer className="legal-footer">
         <div className="container">
           <Logo />
-          <span>© {new Date().getFullYear()} Harmony Link. Feito com fé e boa música.</span>
+          <span>© {new Date().getFullYear()} Harmony Conecta. Feito com fé e boa música.</span>
           <div><Link to="/privacidade">Privacidade</Link><Link to="/termos">Termos</Link><Link to="/seguranca">Segurança</Link></div>
         </div>
       </footer>
@@ -107,7 +107,7 @@ export function PrivacyPolicy() {
     <LegalShell
       eyebrow="Política de Privacidade"
       title={<>Seus dados, tratados com <em>respeito.</em></>}
-      description="Esta política explica, de forma clara, quais dados o Harmony Link coleta, por que precisa deles, como os protege e quais são os seus direitos."
+      description="Esta política explica, de forma clara, quais dados o Harmony Conecta coleta, por que precisa deles, como os protege e quais são os seus direitos."
       updated="10 de dezembro de 2026"
       intro={
         <div className="legal-highlight">
@@ -126,7 +126,7 @@ export function PrivacyPolicy() {
           content: (
             <>
               <p>
-                O Harmony Link é o controlador dos dados pessoais tratados na plataforma, nos termos
+                O Harmony Conecta é o controlador dos dados pessoais tratados na plataforma, nos termos
                 da Lei Geral de Proteção de Dados (Lei nº 13.709/2018). Nosso Encarregado pelo
                 Tratamento de Dados Pessoais (DPO) pode ser contatado pelo e-mail{' '}
                 <a href="mailto:privacidade@harmonylink.app">privacidade@harmonylink.app</a>.
@@ -154,7 +154,7 @@ export function PrivacyPolicy() {
                 <div className="legal-table__row"><span>Comunicações</span><span>Preferências de notificações e consentimento de marketing.</span></div>
               </div>
               <p>
-                <strong>Contexto religioso e dados sensíveis.</strong> O Harmony Link existe para
+                <strong>Contexto religioso e dados sensíveis.</strong> O Harmony Conecta existe para
                 conectar pessoas a comunidades de fé. Por isso, a associação a uma igreja, a
                 participação em um evento ou a própria denominação podem revelar convicção
                 religiosa, tratada pela LGPD como dado pessoal sensível. Esses dados são exibidos
@@ -272,7 +272,7 @@ export function PrivacyPolicy() {
           content: (
             <>
               <p>
-                O Harmony Link utiliza apenas armazenamento local estritamente necessário para
+                O Harmony Conecta utiliza apenas armazenamento local estritamente necessário para
                 manter sua sessão, preferências e segurança. Não utilizamos cookies de publicidade
                 comportamental nem rastreadores de terceiros para perfilamento.
               </p>
@@ -311,16 +311,16 @@ export function TermsPage() {
     <LegalShell
       eyebrow="Termos de Uso"
       title={<>Um acordo para fazer a <em>música acontecer.</em></>}
-      description="Estes termos estabelecem as regras de uso do Harmony Link por músicos e igrejas. Leia com atenção antes de criar sua conta."
+      description="Estes termos estabelecem as regras de uso do Harmony Conecta por músicos e igrejas. Leia com atenção antes de criar sua conta."
       updated="10 de dezembro de 2026"
       sections={[
         {
           id: 'servico',
-          title: 'O que é o Harmony Link',
+          title: 'O que é o Harmony Conecta',
           content: (
             <>
               <p>
-                O Harmony Link é uma plataforma digital que aproxima músicos e igrejas para
+                O Harmony Conecta é uma plataforma digital que aproxima músicos e igrejas para
                 apresentações em cultos e eventos. Atuamos como intermediadores de conexão e, quando
                 há cachê, como facilitadores de pagamento protegido. Não somos empregadores,
                 representantes artísticos ou organizadores dos eventos.
@@ -393,7 +393,7 @@ export function TermsPage() {
             <>
               <p>
                 Quando o músico cobra cachê, o valor é processado por gateway de pagamento parceiro.
-                O Harmony Link retém uma taxa de intermediação de 8% para custos operacionais,
+                O Harmony Conecta retém uma taxa de intermediação de 8% para custos operacionais,
                 segurança e suporte, exibida de forma transparente antes da confirmação. O repasse ao
                 músico ocorre após a realização do evento, em até 2 dias úteis.
               </p>
@@ -440,7 +440,7 @@ export function TermsPage() {
           title: 'Propriedade intelectual',
           content: (
             <p>
-              A marca, o design, o código e os conteúdos do Harmony Link pertencem aos seus
+              A marca, o design, o código e os conteúdos do Harmony Conecta pertencem aos seus
               responsáveis. Ao publicar fotos, vídeos e textos, você declara possuir os direitos
               necessários e concede à plataforma uma licença limitada, não exclusiva e gratuita para
               exibi-los exclusivamente no contexto do serviço. Você pode remover esse conteúdo a
@@ -453,7 +453,7 @@ export function TermsPage() {
           title: 'Limites de responsabilidade',
           content: (
             <p>
-              O Harmony Link envida esforços para manter a plataforma disponível, segura e livre de
+              O Harmony Conecta envida esforços para manter a plataforma disponível, segura e livre de
               erros, mas não garante operação ininterrupta. Não somos responsáveis por acordos
               firmados diretamente entre músicos e igrejas fora do ambiente da plataforma, por
               equipamentos pessoais ou por condutas de terceiros. Nada nestes termos limita direitos
@@ -495,7 +495,7 @@ export function SecurityPage() {
     <LegalShell
       eyebrow="Central de Segurança"
       title={<>Confiança em cada <em>nota.</em></>}
-      description="Segurança e privacidade não são recursos adicionais: são a base do Harmony Link. Conheça as práticas que protegem a sua conta e a comunidade."
+      description="Segurança e privacidade não são recursos adicionais: são a base do Harmony Conecta. Conheça as práticas que protegem a sua conta e a comunidade."
       updated="10 de dezembro de 2026"
       sections={[
         {
@@ -536,7 +536,7 @@ export function SecurityPage() {
             <>
               <p>
                 Use uma senha única e forte, ative a autenticação em dois fatores quando disponível
-                e nunca compartilhe códigos de acesso. O Harmony Link não solicita sua senha por
+                e nunca compartilhe códigos de acesso. O Harmony Conecta não solicita sua senha por
                 e-mail, telefone ou redes sociais.
               </p>
               <p>
@@ -592,7 +592,7 @@ export function AboutPage() {
             <p className="eyebrow">Nossa história</p>
             <h1>Nascemos de uma pergunta simples: <em>por que é tão difícil encontrar música?</em></h1>
             <p>
-              O Harmony Link é a ponte entre quem tem um dom e quem precisa dele. Acreditamos que a
+              O Harmony Conecta é a ponte entre quem tem um dom e quem precisa dele. Acreditamos que a
               tecnologia pode criar encontros mais humanos, cuidando dos detalhes para que a única
               preocupação de quem serve seja a música.
             </p>
@@ -651,7 +651,7 @@ export function AboutPage() {
       <footer className="legal-footer">
         <div className="container">
           <Logo />
-          <span>© {new Date().getFullYear()} Harmony Link. Feito com fé e boa música.</span>
+          <span>© {new Date().getFullYear()} Harmony Conecta. Feito com fé e boa música.</span>
           <div><Link to="/privacidade">Privacidade</Link><Link to="/termos">Termos</Link></div>
         </div>
       </footer>

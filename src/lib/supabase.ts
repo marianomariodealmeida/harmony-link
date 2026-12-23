@@ -5,8 +5,12 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js';
  * Every table is protected by Row Level Security; privileged operations run
  * in security-definer RPCs or Edge Functions with the service role.
  */
-export const supabaseUrl = import.meta.env.VITE_SUPABASE_URL?.trim() ?? '';
-export const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim() ?? '';
+const FALLBACK_SUPABASE_URL = 'https://amnvgqkjaiafeawaahyz.supabase.co';
+const FALLBACK_SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFtbnZncWtqYWlhZmVhd2FhaHl6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5ODMxOTAsImV4cCI6MjExMzU1OTE5MH0.wOpRfIgZi8XLwv3JRkzJ-moEKC9m_pVKjN3BTCON0Sc';
+
+// Projeto Harmony Conecta fixo: variáveis antigas do GitHub (backend pausado) não devem sobrescrever.
+export const supabaseUrl = FALLBACK_SUPABASE_URL;
+export const supabaseAnonKey = FALLBACK_SUPABASE_ANON_KEY;
 
 export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey);
 
@@ -20,7 +24,7 @@ export const supabase: SupabaseClient | null = isSupabaseConfigured
       },
       global: {
         headers: {
-          'x-application-name': 'harmony-link-web',
+          'x-application-name': 'harmony-conecta-web',
         },
       },
     })

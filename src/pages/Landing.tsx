@@ -59,7 +59,7 @@ function LandingNav({ onOpenMenu }: { onOpenMenu: () => void }) {
   return (
     <header className={`landing-nav ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="container landing-nav__inner">
-        <Link to="/" className="landing-nav__brand" aria-label="Harmony Link — início">
+        <Link to="/" className="landing-nav__brand" aria-label="Harmony Conecta — início">
           <Logo />
         </Link>
         <nav className="landing-nav__links" aria-label="Navegação principal">
@@ -142,7 +142,7 @@ function Hero() {
             Cada culto merece a <em>harmonia</em> certa.
           </h1>
           <p className="hero__lead">
-            O Harmony Link aproxima músicos disponíveis de igrejas que precisam de arte para
+            O Harmony Conecta aproxima músicos disponíveis de igrejas que precisam de arte para
             servir. Encontre, combine e celebre encontros que ficam na memória.
           </p>
           <div className="hero__actions">
@@ -653,7 +653,7 @@ function Pricing() {
         </div>
         <p className="pricing__note">
           <CircleDollarSign size={15} />
-          Quando há cachê, o Harmony Link protege o pagamento e retém uma taxa transparente de 8%.
+          Quando há cachê, o Harmony Conecta protege o pagamento e retém uma taxa transparente de 8%.
           Você só paga quando o encontro acontece.
         </p>
       </div>
@@ -780,7 +780,7 @@ function Footer() {
             <a href="#planos">Planos</a>
           </div>
           <div className="footer__column">
-            <strong>Harmony Link</strong>
+            <strong>Harmony Conecta</strong>
             <Link to="/sobre">Sobre nós</Link>
             <Link to="/seguranca">Segurança</Link>
             <a href="mailto:parcerias@harmonylink.app">Parcerias</a>
@@ -795,7 +795,7 @@ function Footer() {
           </div>
         </div>
         <div className="footer__bottom">
-          <span>© {new Date().getFullYear()} Harmony Link. Feito com fé e boa música.</span>
+          <span>© {new Date().getFullYear()} Harmony Conecta. Feito com fé e boa música.</span>
           <span>Brasil · Português (BR)</span>
         </div>
       </div>

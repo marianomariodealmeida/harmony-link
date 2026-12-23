@@ -58,7 +58,7 @@ const copy = {
     faqs: [
       ['Podemos testar antes de assinar?', 'Sim. Você pode usar o plano gratuito pelo tempo que quiser e ativar o Premium quando fizer sentido.'],
       ['Como funciona o convite em lote?', 'Escolha vários músicos, uma data e um turno. Cada um recebe o convite com a mesma mensagem e responde individualmente.'],
-      ['Os pagamentos são seguros?', 'Sim. Quando há cachê, o valor fica protegido pelo Harmony Link e só é repassado após a realização do evento.'],
+      ['Os pagamentos são seguros?', 'Sim. Quando há cachê, o valor fica protegido pelo Harmony Conecta e só é repassado após a realização do evento.'],
     ],
   },
 };
@@ -318,7 +318,7 @@ export function PlanPage({ role }: { role: 'musician' | 'church' }) {
           </div>
         </div>
         <p className="modal-policy">
-          <Lock size={12} /> Em produção, você será direcionado ao checkout seguro do gateway. Nenhum dado de cartão é armazenado no Harmony Link.
+          <Lock size={12} /> Em produção, você será direcionado ao checkout seguro do gateway. Nenhum dado de cartão é armazenado no Harmony Conecta.
         </p>
       </Modal>
 

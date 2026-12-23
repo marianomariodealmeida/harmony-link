@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Harmony Link — conecta músicos e igrejas com propósito.",
+  "description": "Harmony Conecta — conecta músicos e igrejas com propósito.",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "tsc -b && vite build",

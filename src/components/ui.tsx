@@ -52,7 +52,7 @@ export function Logo({
       </svg>
       {!compact && (
         <span className="logo__type">
-          <span className="logo__name">Harmony Link</span>
+          <span className="logo__name">Harmony Conecta</span>
           <span className="logo__tag">música que conecta</span>
         </span>
       )}

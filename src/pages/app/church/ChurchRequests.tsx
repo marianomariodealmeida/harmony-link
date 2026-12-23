@@ -169,7 +169,7 @@ export default function ChurchRequests() {
       <div className="policy-note">
         <ShieldCheck size={15} />
         <p>
-          <strong>Pagamento protegido.</strong> O valor do cachê fica retido pelo Harmony Link e é
+          <strong>Pagamento protegido.</strong> O valor do cachê fica retido pelo Harmony Conecta e é
           repassado ao músico após a realização do evento. A taxa de intermediação de 8% é
           transparente e já aparece no convite.
         </p>
