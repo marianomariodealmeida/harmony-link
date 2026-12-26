@@ -1,0 +1,32 @@
+name: Keep-alive Supabase
+
+# Projetos free do Supabase são pausados após alguns dias sem uso.
+# Este workflow faz GETs leves 3x ao dia para manter o projeto acordado
+# (mesmo padrão aprovado para o ChromeAgenda em 26/12/2026).
+# Usa a mesma URL (vars) e anon key (secrets) do deploy — sem segredo novo.
+
+on:
+  schedule:
+    - cron: "23 6,14,22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping no REST do Supabase
+        env:
+          SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+        run: |
+          set -e
+          for i in 1 2 3; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" \
+              "$SUPABASE_URL/rest/v1/" \
+              -H "apikey: $SUPABASE_ANON_KEY" -H "Authorization: Bearer $SUPABASE_ANON_KEY")
+            echo "HTTP $code"
+            test "$code" = "200"
+          done
