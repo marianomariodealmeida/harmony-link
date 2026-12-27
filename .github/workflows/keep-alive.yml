@@ -3,7 +3,8 @@ name: Keep-alive Supabase
 # Projetos free do Supabase são pausados após alguns dias sem uso.
 # Este workflow faz GETs leves 3x ao dia para manter o projeto acordado
 # (mesmo padrão aprovado para o ChromeAgenda em 26/12/2026).
-# Usa a mesma URL (vars) e anon key (secrets) do deploy — sem segredo novo.
+# URL e anon key são lidas do bundle publicado do site (são públicas),
+# porque a var VITE_SUPABASE_URL do repo ainda aponta para o projeto antigo pausado.
 
 on:
   schedule:
@@ -17,16 +18,19 @@ jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - name: Ping no REST do Supabase
-        env:
-          SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
-          SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+      - name: Ping no REST do Supabase (via bundle do site)
         run: |
           set -e
+          SITE="https://marianomariodealmeida.github.io/harmony-link"
+          JS=$(curl -s "$SITE/" | grep -oE 'assets/[^"]+\.js' | head -1)
+          BUNDLE=$(curl -s "$SITE/$JS")
+          REF=$(echo "$BUNDLE" | grep -oE '[a-z]{20}\.supabase\.co' | head -1)
+          KEY=$(echo "$BUNDLE" | grep -oE 'eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+' | head -1)
+          echo "Projeto: $REF"
           for i in 1 2 3; do
             code=$(curl -s -o /dev/null -w "%{http_code}" \
-              "$SUPABASE_URL/rest/v1/" \
-              -H "apikey: $SUPABASE_ANON_KEY" -H "Authorization: Bearer $SUPABASE_ANON_KEY")
+              "https://$REF/rest/v1/" \
+              -H "apikey: $KEY" -H "Authorization: Bearer $KEY")
             echo "HTTP $code"
             test "$code" = "200"
           done
