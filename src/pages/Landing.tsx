@@ -40,6 +40,18 @@ import {
   asset,
 } from '../components/ui';
 
+/** Carrega a rede de anúncios própria (MZN SADS) uma vez por visita à landing. */
+function useMznSads() {
+  useEffect(() => {
+    const script = document.createElement('script');
+    script.src = 'https://marianomariodealmeida.github.io/mzn-ofertas/sads/ads.js';
+    script.dataset.projeto = 'harmony-conecta';
+    script.defer = true;
+    document.body.appendChild(script);
+    return () => script.remove();
+  }, []);
+}
+
 const navItems = [
   { label: 'Como funciona', href: '#como-funciona' },
   { label: 'Para músicos', href: '#musicos' },
@@ -617,6 +629,7 @@ function AdsSection() {
             ))}
           </div>
         </div>
+        <div className="mzn-ad" data-tamanho="300x250" />
       </div>
     </section>
   );
@@ -729,12 +742,16 @@ function Footer() {
 
 export default function Landing() {
   const [menuOpen, setMenuOpen] = useState(false);
+  useMznSads();
   return (
     <div className="landing">
       <LandingNav onOpenMenu={() => setMenuOpen(true)} />
       <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
       <main>
         <Hero />
+        <div className="container">
+          <div className="mzn-ad" data-tamanho="728x90" />
+        </div>
         <HowItWorks />
         <ProductShowcase />
         <FeaturedMusicians />
